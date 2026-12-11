@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\Sn}{\mathbb{S}_n}
+\newcommand{\Sym}[1]{\mathbb{S}_{#1}}
+\newcommand{\dU}{d_U}
+\newcommand{\AU}{A_U}
+\newcommand{\LCS}{\mathrm{LCS}}
+\newcommand{\LIS}{\mathrm{LIS}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGammaL}{\mathrm{P\Gamma L}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ASL}{\mathrm{ASL}}
+
+\title{\textbf{Certified Non-Abelian Fourier--Clique Upper Bounds, Lexicographic-Product Families, and Algebraic Subgroup Constructions for Permutation Codes in the Ulam Metric}}
+
+\author{[Author Name(s) and Affiliation(s)]}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Permutation codes in the symmetric group $\Sn$ under the Ulam metric $\dU(\pi,\sigma)=n-\LCS(\pi,\sigma)$ arise in rank modulation for flash memories and synchronization-error channels, and stand in exact incidence-hypergraph duality with sequence covering arrays and perfect sequence covering arrays. Despite active work on asymptotic bounds and recent spectral-graph methods for permutation metrics, finite-length bounds on the maximum code size $\AU(n,d)$ have remained largely stagnant since the foundational table of G\"olo\u{g}lu, Lember, Riet, and Skachek (ISIT 2015), largely because the Ulam conflict graph $\Gamma_U(n,d)$ is a non-conjugacy-invariant Cayley graph on $\Sn$ whose adjacency operator does not diagonalize into scalar characters.
+
+In this paper we develop a unified theoretical and computational framework advancing both upper and lower bounds on $\AU(n,d)$:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Certified Non-Abelian Fourier--Clique Semidefinite Bounds:} Using Young's orthogonal representations and Clausen's branching fast Fourier transform ($\Sym{n}\downarrow\Sym{n-1}$), we formulate exact Plancherel-unitary ADMM solvers for Schrijver's $\vartheta'(\Gamma_U(n,d))$ and a multi-layer disjoint-clique consensus strengthening on $\Sn$ up to $n=8$ ($|\Sym{8}|=40{,}320$). Combining an exact dual-repair identity with Young's rational seminormal representation and its explicit closed-form positive rational diagonal metric $P_\mu\in\Q_{>0}^{d_\mu\times d_\mu}$, we certify all $n\le 7$ upper bounds via exact rational $LDL^T$ factorization over $\Q$ with zero floating-point dependence. In particular, we establish the first rigorous improvement $\AU(7,3)\le 117$ (certifying $19{,}733{,}696{,}640/167{,}892{,}499<117.537691$, tightening $\AU(7,3)\le 119$), give exact $\Q$-proofs of $\AU(5,3)=4$, $\AU(6,4)=4$, and $\AU(7,5)=4$, and provide a zero-dependency IEEE-754 interval Rump--Gershgorin Cholesky certification of $\AU(8,6)\le 4$ on $\Sym{8}$. We also uncover a sharp even/odd parity dichotomy in the Schrijver cone for $d=3$: $\vartheta'(\Gamma_U(5,3))=5<3!$ and $\vartheta'(\Gamma_U(7,3))\approx 117.5285<5!$, whereas $\vartheta'(\Gamma_U(6,3))=4!$ and our strictly interior primal certificate on $\Sym{8}$ rigorously proves $719 < 719.920031 \le \vartheta'(\Gamma_U(8,3))\le 720$---establishing a genuine strict integrality gap against Mathon and Tran van Trung's nonexistence of $\mathrm{PSCA}(8,6,1)$ ($\AU(8,3)\le 719$).
+  \item \textbf{Boundary Shortening and Prefix Direct-Sum Decompositions:} We prove an exact additive direct-sum decomposition of $\dU$ on fixed prefix sets, yielding single- and two-boundary shortening inequalities $\AU(n,d)\le n\,\AU(n-1,d)$ and $\AU(n,d)\le n(n-1)\,\AU(n-2,d)$. Combined with $\AU(7,4)=12$, this immediately gives $\AU(8,4)\le 96$, $\AU(9,5)\le 96$, and $\AU(10,6)\le 96$ (and $\AU(k+4,k)\le 96$ for all $k\ge 4$), strictly beating the Singleton bound $120$ by $20\%$; moreover, a certified $\Sym{8}$ primal autocorrelation proves $95 < 95.951344 \le \vartheta'_{\mathrm{short}}(\Gamma_U(8,4)) \le 96$, showing that adding first- and last-symbol shortening caps to $\vartheta'$ cannot break below $96$.
+  \item \textbf{Exact LCS-Multiplicativity and Infinite Families:} We prove that the lexicographic (Kronecker/inflation) product embedding $\Sym{a_1}\times\cdots\times\Sym{a_r}\hookrightarrow\Sym{a_1\cdots a_r}$ satisfies $\LCS(\pi_1\otimes\cdots\otimes\pi_r,\sigma_1\otimes\cdots\otimes\sigma_r)=\prod_{j=1}^r\LCS(\pi_j,\sigma_j)$. This yields a general binary-code lifting $\AU(n,n-L^s)\ge A_2(r,r-s)$ ($L^s<n\le L^r$)---recovering the cubic boundary $\AU(L^3,L^3-L)\ge 4$ vs.\ $\AU(L^3+1,L^3+1-L)=2$ of Beame, Blais, and Huynh-Ngoc (2009) as a two-line special case---together with an explicit MDS Reed--Solomon lexicographic-product family $\AU(m^r,m^r-m^{r-d_H}L_0^{d_H})\ge q^{r-d_H+1}$ for every prime power $q\le\AU(m,m-L_0)$.
+  \item \textbf{Subgroup-Coset Quotient Constructions and Algebraic Families:} Exploiting the left-invariance of $\dU$, we construct explicit union-of-cosets and single-group algebraic codes for $7\le n\le 10$ exceeding Gilbert--Varshamov baselines by $3\times$ to $13.7\times$, including $\AU(7,3)\ge 72$ (improving the 1984 directed-packing bound $63$ by $+14.3\%$ and the 2015 benchmark $59$ by $+22.0\%$), a new single-coset $\GL(2,3)$ realization matching $\AU(8,4)\ge 48$, an equidistant $(8,5)$ code of size $10$, and structured coset codes achieving $\AU(8,3)\ge 384$, $\AU(9,3)\ge 1944$, $\AU(9,4)\ge 288$, $\AU(9,5)\ge 32$, $\AU(10,3)\ge 11{,}520$, $\AU(10,4)\ge 1080$, $\AU(10,6)\ge 20$, and $\AU(10,7)\ge 6$. We further identify structured single-coset algebraic families for $\PGL(2,q)$ on $n=q+1$ achieving $\dU\ge(q-1)/2$ across all five consecutive odd prime powers $q\in\{7,9,11,13,17\}$ (reaching $\dU=9$ at $q=17$, while proving exhaustively that $\PGL(2,5)$ stalls at $\dU=1$ whereas $\PSL(2,5)$ reaches $\dU=2$) and for $\Sym{m}$ on $\binom{m}{2}$ edges achieving $\dU=2m-5$ for $m\in\{4,5,6,7\}$ (extending Julian's $m=5$ transposition-action code to $m=6,7$ and proving tightness at $m=5$).
+\end{enumerate}
+All codes, single-group witnesses, and certified primal/dual bounds are accompanied by portable, zero-external-dependency verification programs.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Ulam metric, permutation codes, symmetric group, Young's seminormal representation, Clausen FFT, Schrijver $\vartheta'$ bound, exact rational SDP certification, interval Cholesky verification, lexicographic permutation product, projective linear groups.
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Let $\Sn$ denote the symmetric group of all $n!$ permutations of $[n]:=\{0,1,\dots,n-1\}$, written in one-line notation $\pi=(\pi(0),\pi(1),\dots,\pi(n-1))$, with group composition $(\pi\circ\sigma)(i)=\pi(\sigma(i))$. Throughout, $D_k$ denotes the dihedral group of order $2k$ (symmetries of a regular $k$-gon). The \emph{Ulam distance} between $\pi,\sigma\in\Sn$ is the minimum number of symbol-translocation (single deletion and re-insertion) operations transforming $\pi$ into $\sigma$, equivalently
+\begin{equation}
+\label{eq:ulam-def}
+\dU(\pi,\sigma) = n - \LCS(\pi,\sigma) = n - \LIS(\pi^{-1}\circ\sigma),
+\end{equation}
+where $\LCS(\pi,\sigma)$ is the length of a longest common subsequence of $\pi$ and $\sigma$, and $\LIS(\tau)$ is the length of a longest increasing subsequence of $\tau$. An $(n,d)$ \emph{Ulam permutation code} is a subset $\mathcal{C}\subseteq\Sn$ such that $\dU(\pi,\sigma)\ge d$ for all distinct $\pi,\sigma\in\mathcal{C}$. We denote by $\AU(n,d)$ the maximum cardinality of an $(n,d)$ Ulam permutation code, with the convention $\AU(n,n):=1$ for all $n\ge 1$ (since $\dU(\pi,\sigma)\le n-1$ for all $\pi,\sigma\in\Sn$).
+
+Ulam-metric permutation codes were introduced to model charge-drop and translocation errors in rank-modulation flash memories by Farnoud, Skachek, and Milenkovic~\cite{Farnoud2013}, and have recently found renewed motivation in rank-modulation codes for DNA shotgun-sequencing storage~\cite{Abdollahi2026}, building on Levenshtein's foundational study of perfect deletion-correcting codes~\cite{Levenshtein1992}, which established the exact value $\AU(n,2)=(n-1)!$ for all $n\ge 2$ via Varshamov--Tenengolts-type signatures. A classical Singleton-type upper bound~\cite{Farnoud2013} gives
+\begin{equation}
+\label{eq:singleton}
+\AU(n,d) \le (n - d + 1)! \qquad (1 \le d \le n-1),
+\end{equation}
+and codes achieving~\eqref{eq:singleton} with equality are called \emph{Singleton-optimal}. Let $k:=n-d+1$. Two permutations $\pi,\sigma\in\Sn$ satisfy $\dU(\pi,\sigma)\ge d$ if and only if they share no common subsequence of length $k$. Letting $M_{n,k}\in\{0,1\}^{\binom{n}{k}k!\times n!}$ denote the incidence matrix between all ordered $k$-tuples of distinct symbols in $[n]$ and all permutations in $\Sn$, the maximum packing problem $M_{n,k}x\le\mathbf{1}$ ($x\in\{0,1\}^{n!}$) computes $\AU(n,n-k+1)$, while the dual covering problem $M_{n,k}x\ge\mathbf{1}$ defines a sequence covering array $\mathrm{SCA}(N;k,n)$ of minimum size $\mathrm{SCAN}(n,k)$ (strength $k$, alphabet size $n$), and the exact system $M_{n,k}x=\lambda\mathbf{1}$ defines a perfect sequence covering array $\mathrm{PSCA}(n,k,\lambda)$~\cite{Yuster2020}. In particular, a Singleton-optimal $(n,n-k+1)$ Ulam code is identical to a $\mathrm{PSCA}(n,k,1)$, a $\mathrm{SCA}(k!;k,n)$, and a directed Steiner system $DD(k,n,n)$~\cite{Mathon1999,Gentle2025}.
+
+\subsection{Status of the Literature and Obstacles}
+Because an $(n,d)$ Ulam permutation code is identical to a directed $t$-packing $DD(n-d+1,n,n)$, finite-length results appear across both the combinatorial design literature and the coding theory literature. Early directed-packing work of Dawson, Skillicorn, and Seberry~\cite{Dawson1984} already constructed packings yielding $\AU(7,3)=DD(5,7,7)\ge 63$ and $\AU(8,4)=DD(5,8,8)\ge 48$, while Mathon and Tran van Trung~\cite{Mathon1999} established the Singleton-optimal code $\AU(6,3)=24$ and computationally ruled out both $\mathrm{PSCA}(7,5,1)$ and $\mathrm{PSCA}(8,6,1)$ (hence $\AU(7,3)\le 119$ and $\AU(8,3)\le 719$). Within coding theory, the widely cited benchmark table of G\"olo\u{g}lu, Lember, Riet, and Skachek~\cite{Gologlu2015} established $\AU(7,4)=12$ and $\AU(8,6)=4$, cited $\AU(7,3)<120$, and reported $\AU(7,3)\ge 59$ (leaving $(7,3)$ at $[63,119]$ once~\cite{Dawson1984} is accounted for), with intermediate entries for $n\ge 8$ bounded above primarily by puncturing ($\AU(8,4)\le 119$, $\AU(8,5)\le 12$). In his doctoral thesis, Julian~\cite{Julian2019} investigated group-based Ulam codes, constructing a cyclic $(9,6)$ code of size $9$ and a $(10,5)$ code of size $120$ from $\Sym{5}$ acting on its $10$ transpositions (isomorphic to the edge action on $K_5$). More recently, Gentle, Horsley, and Wanless~\cite{Gentle2025} ruled out $\mathrm{SCA}(7!;7,10)$ (hence $\AU(10,4)\le 5039$), while Bereg, Miah, and Islam~\cite{Bereg2026} studied finite-length lower bounds via maximum-clique branch-and-bound and prefix-pruned greedy constructions (full numerical tables of~\cite{Bereg2026} were not accessible at the time of writing, so our $n\in\{8,9,10\}$ lower bounds below should be viewed as explicit algebraic constructions rather than unverified primacy claims over~\cite{Bereg2026}). Related asymptotic, ball-volume, and dual anticode works include Beame, Blais, and Huynh-Ngoc~\cite{Beame2009} (determining the exact minimum pairwise max-LCS $\lceil n^{1/3}\rceil$ among $3$ or $4$ permutations), Kong~\cite{Kong2019} (exact RSK Ulam ball-volume analysis and nonexistence of perfect Ulam codes), Devlin and Douhovnikoff~\cite{Devlin2025} together with Fathi's computer-assisted diameter-$2$ resolution~\cite{Fathi2026} (optimal Ulam anticodes / diametric problem), Goldenberg, Habib, and Karthik~C.~S.~\cite{Goldenberg2025} (asymptotic explicit codes of size $(n!)^\alpha$ at normalized Ulam distance $1-\varepsilon$ via block substitution and AG codes), Wang et al.~\cite{Wang2025} (asymptotic GV improvements via auxiliary-graph triangle counts and explicit $t$-deletion codes), and Kendall-$\tau$ codes~\cite{Buzaglo2015,Parvaresh2025}. Very recently, Abiad, Jaramillo-Velez, Morris, and Rosenthal~\cite{Abiad2026} applied spectral graph theory (LP/MILP polynomial ratio- and inertia-type eigenvalue bounds) across Hamming, Ulam, Cayley, and Kendall metrics; while establishing new Kendall bounds ($A_K(7,4)\le 419$, $A_K(8,4)\le 2879$), their Ulam-metric bounds (Table~4 of~\cite{Abiad2026}, up to $(7,4)$) yield $7$ at $(5,3)$, $10$ at $(6,4)$, and $44$ at $(7,4)$---all weaker than the Singleton bounds $6,6,24$---and they prove that the quadratic ratio-type bound on $G_U(n)$ strictly exceeds $(n-2)!$ for all even $n\ge 6$, recovering only known exact values such as $\AU(n,n-1)=2$.
+
+The fundamental obstacle for spectral and linear-programming upper bounds in the Ulam metric is representation-theoretic. Although $\Gamma_U(n,d)$---the Cayley graph on $\Sn$ with connecting set $F_{n,d}:=\{\tau\in\Sn : 1\le \dU(\id,\tau)\le d-1\}$---is vertex-transitive under left multiplication by $\Sn$, the set $F_{n,d}$ is \emph{not} a union of conjugacy classes (unlike the Cayley transposition metric). Consequently, the adjacency operator of $\Gamma_U(n,d)$ is not central in the group algebra $\R[\Sn]$: under the Peter--Weyl decomposition $\R[\Sn]\cong\bigoplus_{\mu\vdash n}\mathrm{End}(V_\mu)$, it maps to genuinely non-scalar $d_\mu\times d_\mu$ matrices rather than scalar characters. Moreover, restricting dual weights to be constant on Ulam distance shells loses the fine subsequence-clique structure embedded inside $F_{n,d}$, yielding weak Hoffman bounds (e.g., $247.6$ versus the Singleton bound $120$ at $(7,3)$). On the computational side, formulating Schrijver's semidefinite program (SDP) $\vartheta'(\Gamma_U(n,d))$~\cite{Lovasz1979,Schrijver1979,Schrijver2005} directly in vertex space requires $(n!)\times(n!)$ matrix variables---infeasible even at $n=7$ ($5040\times 5040$) and prohibitive at $n=8$ ($40{,}320\times 40{,}320$).
+
+\subsection{Summary of Contributions}
+We overcome both the representation-theoretic upper-bound barrier and the combinatorial construction barrier through four interlocking advances:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Non-Abelian Fourier--Clique SDP and Certified Rigorous Proofs (Section~\ref{sec:fourier}):} We formulate Schrijver's $\vartheta'$ and a \emph{multi-layer disjoint-clique consensus SDP} directly in the block-diagonal Fourier basis of Young's orthogonal representations, exploiting the four-fold symmetry $\tau\mapsto\tau^{-1}$ and $\tau\mapsto r\tau r$ (where $r(i)=n-1-i$). By Plancherel unitarity, both ADMM projections become closed-form, eliminating all linear-system solves. Combining this with Clausen's branching FFT ($\Sym{8}\downarrow\Sym{7}$)~\cite{Clausen1989,Diaconis1990}, we solve Schrijver's SDP on the $40{,}320$-vertex graph $\Gamma_U(8,d)$ in under two minutes on a standard laptop. To eliminate numerical floating-point doubt, we derive an exact dual-repair identity and lift all $n\le 7$ dual certificates to \emph{Young's rational seminormal form} with an explicit closed-form positive rational diagonal metric $P_\mu$, verifying every $n\le 7$ bound via exact $LDL^T$ factorization over $\Q$. This yields the first rigorous proof of $\AU(7,3)\le 117$ (certifying $19{,}733{,}696{,}640/167{,}892{,}499<117.537691$ purely over $\Q$, and reaching $117.4200$ in floating-point multi-layer clique SDP) and exact $\Q$-proofs of $\AU(5,3)=4$, $\AU(6,4)=4$, and $\AU(7,5)=4$. On $\Sym{8}$, we certify both dual upper bounds and strictly interior primal lower bounds via a zero-dependency IEEE-754 outward-rounded interval branching tree combined with Rump--Gershgorin verified Cholesky factorization~\cite{Rump2006}, independently certifying $\AU(8,6)\le 4$ ($4.347638$) and proving the strict two-sided sandwiches $719<719.920031\le\vartheta'(\Gamma_U(8,3))\le 720$ and $95<95.951344\le\vartheta'_{\mathrm{short}}(\Gamma_U(8,4))\le 96$.
+  \item \textbf{Boundary Shortening and Prefix Direct-Sum Decompositions (Section~\ref{sec:shortening}):} We prove an exact additive direct-sum decomposition of $\dU$ on fixed prefix subsets, which specializes to single- and two-boundary shortening inequalities $\AU(n,d)\le n\,\AU(n-1,d)$ and $\AU(n,d)\le n(n-1)\,\AU(n-2,d)$. In particular, $\AU(8,4)\le 8\,\AU(7,4)=96$ strictly beats the Singleton bound ($120$), the puncturing bound ($117$), and the exact Schrijver bound ($\vartheta'(\Gamma_U(8,4))\approx 103.14$), and propagates via puncturing to $\AU(k+4,k)\le 96$ for all $k\ge 4$ (including $\AU(9,5)\le 96$ and $\AU(10,6)\le 96$).
+  \item \textbf{Lexicographic-Product LCS-Multiplicativity and Infinite Families (Section~\ref{sec:product}):} We prove exact multiplicativity of $\LCS$ under lexicographic (Kronecker/inflation) products of permutations (Theorem~\ref{thm:product}). This yields a general binary-code lifting $\AU(n,n-L^s)\ge A_2(r,r-s)$ ($L^s<n\le L^r$)---giving a two-line derivation of the known cubic threshold $\AU(L^3,L^3-L)\ge 4$ vs.\ $\AU(L^3+1,L^3+1-L)=2$~\cite{Beame2009}---and combines with MDS Reed--Solomon codes to produce explicit infinite families $\AU(m^r,m^r-m^{r-d_H}L_0^{d_H})\ge q^{r-d_H+1}$ for any prime power $q\le\AU(m,m-L_0)$, directly amplifying finite-length codes with efficient decoding against coordinate-level block substitutions.
+  \item \textbf{Subgroup-Coset Quotient Constructions and Algebraic Families (Section~\ref{sec:constructions}):} By quotienting $\Gamma_U(n,d)$ under the left action of subgroups $H\le\Sn$, we improve $\AU(7,3)$ to $72$ ($+14.3\%$ over~\cite{Dawson1984} and $+22.0\%$ over~\cite{Gologlu2015}), give a new single-coset $\GL(2,3)$ realization matching $\AU(8,4)\ge 48$~\cite{Dawson1984}, and present explicit algebraic constructions across $n\in\{8,9,10\}$ exceeding Gilbert--Varshamov baselines by up to $13.7\times$ (Table~\ref{tab:master}), alongside structured single-coset projective ($\PGL(2,q)$ for $q\in\{7,9,11,13,17\}$), linear ($\GL(2,3)$), Mathieu ($M_{10},M_{11}$), and Johnson edge-action ($\Sym{m}\curvearrowright\binom{[m]}{2}$ for $m\in\{4,5,6,7\}$, extending Julian~\cite{Julian2019}) Ulam codes (Table~\ref{tab:single-group}).
+\end{enumerate}
+
+% ============================================================================
+\section{Preliminaries and Symmetries of the Ulam Metric}
+\label{sec:prelim}
+
+We record the exact symmetries of the metric space $(\Sn,\dU)$ and clarify a subtlety regarding inversion.
+
+\begin{lemma}[Isometries and Symmetry of the Conflict Set]
+\label{lem:sym}
+Let $r\in\Sn$ be the order-reversing involution $r(i)=n-1-i$.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \textbf{Left-invariance:} $\dU(g\pi, g\sigma)=\dU(\pi,\sigma)$ for all $g,\pi,\sigma\in\Sn$.
+  \item \textbf{Right-reversal invariance:} $\dU(\pi r, \sigma r)=\dU(\pi,\sigma)$ for all $\pi,\sigma\in\Sn$. Consequently, conjugation by $r$ preserves $\dU$: $\dU(r\pi r, r\sigma r)=\dU(\pi,\sigma)$, and preserves distance from the identity: $\dU(\id,r\tau r)=\dU(\id,\tau)$.
+  \item \textbf{Inverse symmetry at the identity:} $\dU(\id,\tau^{-1})=\dU(\id,\tau)$ for all $\tau\in\Sn$. However, for every $n\ge 3$, inversion $\pi\mapsto\pi^{-1}$ is \emph{not} an isometry of $(\Sn,\dU)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Follows immediately from $(g\pi)^{-1}(g\sigma)=\pi^{-1}\sigma$ and~\eqref{eq:ulam-def}.
+
+(b) A common subsequence of $\pi r$ and $\sigma r$ is the reverse of a common subsequence of $\pi$ and $\sigma$, so $\LCS(\pi r,\sigma r)=\LCS(\pi,\sigma)$. Combining this with~(a) gives $\dU(r\pi r,r\sigma r)=\dU(\pi r,\sigma r)=\dU(\pi,\sigma)$.
+
+(c) An increasing subsequence $i_1<\dots<i_\ell$ with $\tau(i_1)<\dots<\tau(i_\ell)$ corresponds bijectively via $j_m:=\tau(i_m)$ to $j_1<\dots<j_\ell$ with $\tau^{-1}(j_1)<\dots<\tau^{-1}(j_\ell)$, so $\LIS(\tau^{-1})=\LIS(\tau)$ and hence $\dU(\id,\tau^{-1})=\dU(\id,\tau)$. To see that inversion is not an isometry for any $n\ge 3$, let $\pi=(1,2,0,3,\dots,n-1)$ (so $\pi^{-1}=(2,0,1,3,\dots,n-1)$) and $\sigma=(0,2,1,3,\dots,n-1)=\sigma^{-1}$. Then $\pi^{-1}\sigma=(2,1,0,3,\dots,n-1)$ has $\LIS(\pi^{-1}\sigma)=n-2$, giving $\dU(\pi,\sigma)=2$, whereas $(\pi^{-1})^{-1}\sigma^{-1}=\pi\sigma^{-1}=(1,0,2,3,\dots,n-1)$ has $\LIS(\pi\sigma^{-1})=n-1$, giving $\dU(\pi^{-1},\sigma^{-1})=1\neq 2$.
+\end{proof}
+
+\begin{remark}
+Part~(c) of Lemma~\ref{lem:sym} is crucial for cutting-plane validity: if $K\subseteq\Sn$ is a clique in $\Gamma_U(n,d)$, then $rKr$ is also a clique in $\Gamma_U(n,d)$, whereas $K^{-1}:=\{\tau^{-1}:\tau\in K\}$ need \emph{not} be a clique in $\Gamma_U(n,d)$. Nonetheless, for any nonempty code $\mathcal{C}\subseteq\Sn$, its autocorrelation function
+\begin{equation}
+\label{eq:autocorr}
+x_{\mathcal{C}}(\tau) := \frac{1}{|\mathcal{C}|}\sum_{\pi\in\mathcal{C}} \mathbf{1}_{\{\pi\tau\in\mathcal{C}\}}
+\end{equation}
+automatically satisfies $x_{\mathcal{C}}(\tau^{-1})=x_{\mathcal{C}}(\tau)$ because $\pi\tau=\sigma\iff \sigma\tau^{-1}=\pi$. Moreover, replacing $\mathcal{C}$ by the $r$-conjugated code $r\mathcal{C}r$ (which has the same cardinality and minimum Ulam distance by Lemma~\ref{lem:sym}(b)) replaces $x_{\mathcal{C}}(\tau)$ by $x_{\mathcal{C}}(r\tau r)$. Averaging $x_{\mathcal{C}}$ and $x_{r\mathcal{C}r}$ yields a four-fold symmetric vector $\bar{x}(\tau)=\bar{x}(\tau^{-1})=\bar{x}(r\tau r)=\bar{x}(r\tau^{-1}r)$ that simultaneously obeys all autocorrelation inequalities valid for $(n,d)$ Ulam codes.
+\end{remark}
+
+% ============================================================================
+\section{Non-Abelian Fourier--Clique Semidefinite Bounds and Certified Proofs}
+\label{sec:fourier}
+
+\subsection{Young's Orthogonal Representations and the Fourier--Clique Dual}
+Let $\mathcal{P}(n)$ denote the set of integer partitions $\mu\vdash n$. For each $\mu\vdash n$, let $\rho_\mu:\Sn\to O(d_\mu)$ denote Young's orthogonal irreducible representation of dimension $d_\mu=|\mathrm{SYT}(\mu)|$ (indexed by the standard Young tableaux $\mathrm{SYT}(\mu)$, so $\sum_{\mu\vdash n}d_\mu^2=n!$)~\cite{Sagan2001}, where the trivial representation corresponds to $\mu=(n)$ with $d_{(n)}=1$ and $\rho_{(n)}(\tau)=1$. For any function $f:\Sn\to\R$, define its non-Abelian Fourier transform
+\begin{equation}
+\label{eq:ft}
+\widehat{f}(\mu) := \sum_{\tau\in\Sn} f(\tau)\,\rho_\mu(\tau) \in \R^{d_\mu\times d_\mu}.
+\end{equation}
+Since $\rho_\mu(\tau^{-1})=\rho_\mu(\tau)^T$, we have $\widehat{f}(\mu)^T=\widehat{f}(\mu)$ whenever $f(\tau)=f(\tau^{-1})$. By the Peter--Weyl and Plancherel theorems, the linear map $\mathcal{F}:\R^{\Sn}\to\bigoplus_{\mu\vdash n}\R^{d_\mu\times d_\mu}$ defined by $(\mathcal{F}f)_\mu:=\sqrt{d_\mu/n!}\,\widehat{f}(\mu)$ is an \emph{exact orthogonal isometry}:
+\begin{equation}
+\label{eq:plancherel}
+\sum_{\tau\in\Sn} f(\tau)\,h(\tau) = \frac{1}{n!}\sum_{\mu\vdash n} d_\mu\,\Tr\!\big(\widehat{f}(\mu)\,\widehat{h}(\mu)^T\big).
+\end{equation}
+
+We now state our main upper-bound duality theorem, which strictly strengthens Schrijver's $\vartheta'(\Gamma_U(n,d))$ by incorporating arbitrary verified autocorrelation inequalities (cliques and shortening caps) and includes an exact dual-repair mechanism.
+
+\begin{theorem}[Fourier--Clique Duality with Exact Dual Repair]
+\label{thm:fourier-clique}
+Fix $1\le d\le n-1$, and let $\mathcal{N}_{n,d}:=\{\tau\in\Sn : \dU(\id,\tau)\ge d\}$ be the set of non-edges of $\Gamma_U(n,d)$ incident to $\id$. Let $\{(T_j,\alpha_j)\}_{j=1}^m$ be any finite collection of valid autocorrelation constraints satisfying
+\begin{equation}
+\label{eq:valid-cut}
+T_j\subseteq \mathcal{N}_{n,d}, \qquad \sum_{\tau\in T_j} x_{\mathcal{C}}(\tau) \le \alpha_j \quad \text{for every nonempty $(n,d)$ Ulam code $\mathcal{C}\subseteq\Sn$}.
+\end{equation}
+(In particular,~\eqref{eq:valid-cut} holds with $\alpha_j=1$ whenever $T_j$ is a clique in $\Gamma_U(n,d)$, and holds for first- or last-symbol shortening buckets $T=\{\tau\in\mathcal{N}_{n,d}:\tau(0)=a\}$ with $\alpha=\AU(n-1,d)-\mathbf{1}_{a=0}$ by Theorem~\ref{thm:shortening}(b).) Let $f:\Sn\to\R$ satisfy $f(\tau)=f(\tau^{-1})$, let $c_1,\dots,c_m\ge 0$, and define $g(\tau):=\sum_{j:\,\tau\in T_j}c_j$ together with its four-fold symmetrization
+\[
+g_{\mathrm{sym}}(\tau):=\tfrac{1}{4}\big(g(\tau)+g(\tau^{-1})+g(r\tau r)+g(r\tau^{-1}r)\big).
+\]
+Suppose $\delta\ge 0$ satisfies:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \textbf{Spectral feasibility:} $\widehat{f}(\mu) + \delta I_{d_\mu} \succeq 0$ for every nontrivial partition $\mu\vdash n$, $\mu\neq(n)$;
+  \item \textbf{Spatial feasibility:} $f(\tau) - \delta \le g_{\mathrm{sym}}(\tau)$ for every $\tau\in\mathcal{N}_{n,d}$;
+  \item \textbf{Positive trivial mass:} $E_{\mathrm{sum}} := \sum_{\tau\in\Sn} f(\tau) - \delta(n!-1) > 0$.
+\end{enumerate}
+Then every $(n,d)$ Ulam permutation code $\mathcal{C}\subseteq\Sn$ satisfies
+\begin{equation}
+\label{eq:dual-bound}
+|\mathcal{C}| \le \frac{n!\,\big(f(\id) + \sum_{j=1}^m c_j\alpha_j\big)}{E_{\mathrm{sum}}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The empty code is trivial (testing $\mathcal{C}=\{\id\}$ below shows the right-hand side of~\eqref{eq:dual-bound} is at least $1$), so let $\mathcal{C}\subseteq\Sn$ be any nonempty $(n,d)$ Ulam code. Define the repaired function $f_\delta:\Sn\to\R$ by $f_\delta(\id):=f(\id)$ and $f_\delta(\tau):=f(\tau)-\delta$ for all $\tau\neq\id$. Since $f_\delta(\tau)=f_\delta(\tau^{-1})$, its Fourier transforms are symmetric. For any nontrivial $\mu\neq(n)$, the orthogonality relation $\sum_{\tau\in\Sn}\rho_\mu(\tau)=0$ implies
+\[
+\widehat{f_\delta}(\mu) = \widehat{f}(\mu) - \delta\sum_{\tau\neq\id}\rho_\mu(\tau) = \widehat{f}(\mu) + \delta\rho_\mu(\id) = \widehat{f}(\mu) + \delta I_{d_\mu} \succeq 0
+\]
+by hypothesis~(i). For the trivial irrep $\mu=(n)$, we have $\widehat{f_\delta}((n))=\sum_{\tau\in\Sn}f_\delta(\tau)=E_{\mathrm{sum}}>0$ by~(iii).
+
+Let $\bar{x}:=\tfrac{1}{2}(x_{\mathcal{C}}+x_{r\mathcal{C}r})$ with $x_{\mathcal{C}}$ as in~\eqref{eq:autocorr}. Then $\bar{x}(\id)=1$, $\bar{x}(\tau)=0$ for $1\le\dU(\id,\tau)<d$, $\bar{x}(\tau)\ge 0$ for $\tau\in\mathcal{N}_{n,d}$, and $\bar{x}$ is four-fold symmetric. Moreover, letting $\mathbf{1}_{\mathcal{C}}$ be the indicator function of $\mathcal{C}$, we verify for every $\mu\vdash n$ that
+\[
+\widehat{x_{\mathcal{C}}}(\mu)
+= \frac{1}{|\mathcal{C}|}\sum_{\pi,\sigma\in\mathcal{C}}\rho_\mu(\pi^{-1}\sigma)
+= \frac{1}{|\mathcal{C}|}\Big(\sum_{\pi\in\mathcal{C}}\rho_\mu(\pi)\Big)^T\Big(\sum_{\sigma\in\mathcal{C}}\rho_\mu(\sigma)\Big)
+= \frac{1}{|\mathcal{C}|}\widehat{\mathbf{1}_{\mathcal{C}}}(\mu)^T\widehat{\mathbf{1}_{\mathcal{C}}}(\mu)\succeq 0,
+\]
+and likewise $\widehat{\bar{x}}(\mu)\succeq 0$ with $\widehat{\bar{x}}((n))=|\mathcal{C}|$. Applying Plancherel's identity~\eqref{eq:plancherel} to $f_\delta$ and $\bar{x}$, and dropping the nonnegative terms $\mu\neq(n)$ (since $\Tr(AB)\ge 0$ for $A,B\succeq 0$), yields
+\begin{equation}
+\label{eq:proof-lb}
+\sum_{\tau\in\Sn} f_\delta(\tau)\bar{x}(\tau)
+= \frac{1}{n!}\sum_{\mu\vdash n} d_\mu\Tr\!\big(\widehat{f_\delta}(\mu)\widehat{\bar{x}}(\mu)\big)
+\ge \frac{1}{n!} \widehat{f_\delta}((n))\,\widehat{\bar{x}}((n))
+= \frac{E_{\mathrm{sum}}\,|\mathcal{C}|}{n!}.
+\end{equation}
+On the other hand, since $\bar{x}(\tau)=0$ on edges and $f_\delta(\tau)=f(\tau)-\delta\le g_{\mathrm{sym}}(\tau)$ for all $\tau\in\mathcal{N}_{n,d}$ by~(ii), four-fold symmetry of $\bar{x}$ and~\eqref{eq:valid-cut} applied to both $\mathcal{C}$ and $r\mathcal{C}r$ give
+\begin{align}
+\sum_{\tau\in\Sn} f_\delta(\tau)\bar{x}(\tau)
+&= f(\id) + \sum_{\tau\in\mathcal{N}_{n,d}} f_\delta(\tau)\bar{x}(\tau)
+\le f(\id) + \sum_{\tau\in\mathcal{N}_{n,d}} g_{\mathrm{sym}}(\tau)\bar{x}(\tau) \nonumber\\
+&= f(\id) + \sum_{\tau\in\mathcal{N}_{n,d}} g(\tau)\bar{x}(\tau)
+= f(\id) + \sum_{j=1}^m c_j \sum_{\tau\in T_j} \bar{x}(\tau)
+\le f(\id) + \sum_{j=1}^m c_j\alpha_j. \label{eq:proof-ub}
+\end{align}
+(Notice that for a first-symbol shortening bucket $T=\{\tau\in\mathcal{N}_{n,d}:\tau(0)=a\}$, we have $\sum_{\tau\in T}x_{\mathcal{C}}(\tau)=\frac{1}{|\mathcal{C}|}\sum_{\pi\in\mathcal{C}}|\{\sigma\in\mathcal{C}\setminus\{\pi\}:\sigma(0)=\pi(a)\}|$; for each fixed $\pi$, deleting the common first symbol $\pi(a)$ gives an $(n-1,d)$ Ulam code, bounding the inner count by $\AU(n-1,d)$ if $a\neq 0$ and by $\AU(n-1,d)-1$ if $a=0$ since $\sigma=\pi$ is excluded.) Combining~\eqref{eq:proof-lb} and~\eqref{eq:proof-ub} and dividing by $E_{\mathrm{sum}}/n!>0$ yields~\eqref{eq:dual-bound}.
+\end{proof}
+
+Notice that when $m=0$ ($c_j=0$) and $\delta=0$, optimizing~\eqref{eq:dual-bound} over four-fold symmetric $f$ computes the exact Schrijver bound $\vartheta'(\Gamma_U(n,d))$~\cite{Schrijver1979}, while adding dynamically separated layers of pairwise-disjoint cliques cuts off any violating optimal autocorrelation and strictly tightens $\vartheta'$ whenever no optimal autocorrelation of the base SDP satisfies all added inequalities.
+
+\subsection{Exact Rational Certification via Young's Seminormal Metric}
+Floating-point eigensolvers introduce rounding errors that can cloud borderline SDP proofs. To obtain 100\% machine-checkable proofs over $\Q$ for $n\le 7$, we pass from Young's orthogonal form $\rho_\mu$ (which involves algebraic square roots $\sqrt{1-1/r^2}$) to \emph{Young's seminormal form} $\rho_\mu^{\mathrm{semi}}:\Sn\to\mathrm{GL}_{d_\mu}(\Q)$~\cite{Sagan2001}.
+
+\begin{theorem}[Exact Rational Seminormal Certification]
+\label{thm:seminormal}
+For each partition $\mu\vdash n$ and tableau $T\in\mathrm{SYT}(\mu)$, let $c_T(a):=\mathrm{col}_T(a)-\mathrm{row}_T(a)$ denote the content of entry $a\in[n]$, and define the explicit positive rational weight
+\begin{equation}
+\label{eq:pT-closed}
+p_T := \prod_{\substack{0\le a < b < n \\ \mathrm{row}_T(b)<\mathrm{row}_T(a),\;\mathrm{col}_T(b)>\mathrm{col}_T(a)}} \left(1 - \frac{1}{(c_T(b)-c_T(a))^2}\right) \in \Q_{>0},
+\end{equation}
+and the diagonal matrix $P_\mu:=\mathrm{diag}(p_T)_{T\in\mathrm{SYT}(\mu)}\in\Q_{>0}^{d_\mu\times d_\mu}$. Then:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $\rho_\mu^{\mathrm{semi}}(\tau)=P_\mu^{-1/2}\rho_\mu(\tau)P_\mu^{1/2}$ and $\rho_\mu^{\mathrm{semi}}(\tau)^T P_\mu\,\rho_\mu^{\mathrm{semi}}(\tau) = P_\mu$ for all $\tau\in\Sn$;
+  \item For any $f:\Sn\to\Q$ with $f(\tau)=f(\tau^{-1})$ and any $\delta\in\Q$, the matrix $M_\mu(f):=P_\mu\,\widehat{f}^{\,\mathrm{semi}}(\mu)$ is symmetric with purely rational entries in $\Q^{d_\mu\times d_\mu}$;
+  \item $\widehat{f}(\mu)+\delta I_{d_\mu}\succ 0$ if and only if $M_\mu(f)+\delta P_\mu\succ 0$, which is certified in exact rational arithmetic over $\Q$ by an $LDL^T$ factorization with strictly positive rational pivots $D_{ii}>0$ ($1\le i\le d_\mu$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every pair $(a,b)$ in~\eqref{eq:pT-closed} satisfies $\mathrm{col}_T(b)\ge\mathrm{col}_T(a)+1$ and $\mathrm{row}_T(b)\le\mathrm{row}_T(a)-1$, so $c_T(b)-c_T(a)\ge 2$ and every factor lies in $[3/4,1)\subset\Q_{>0}$; hence $p_T\in\Q_{>0}$ is well-defined and path-independent by construction.
+
+For each adjacent transposition $s_i=(i,i+1)$ and $T\in\mathrm{SYT}(\mu)$, let $r_i(T):=c_T(i+1)-c_T(i)$ be the axial distance between $i$ and $i+1$. Both Young's orthogonal form $\rho_\mu(s_i)$ and seminormal form $\rho_\mu^{\mathrm{semi}}(s_i)$ have diagonal entry $1/r_i(T)$ at $(T,T)$ (which equals $\pm 1$ if $i,i+1$ share a row or column). Whenever $T':=s_i T\in\mathrm{SYT}(\mu)$ with $r_i(T)<0$ (so $\mathrm{row}_T(i+1)>\mathrm{row}_T(i)$ and $\mathrm{col}_T(i+1)<\mathrm{col}_T(i)$), Young's orthogonal form has symmetric off-diagonal entries $(\rho_\mu(s_i))_{T,T'}=(\rho_\mu(s_i))_{T',T}=\sqrt{1-1/r_i(T)^2}$, while Young's seminormal form has $(\rho_\mu^{\mathrm{semi}}(s_i))_{T,T'}=1-1/r_i(T)^2$ and $(\rho_\mu^{\mathrm{semi}}(s_i))_{T',T}=1$~\cite{Sagan2001}. Comparing~\eqref{eq:pT-closed} on $T$ and $T'=s_i T$: swapping the adjacent values $i$ and $i+1$ leaves the relative numerical order and box positions of every pair $\{a,b\}\neq\{i,i+1\}$ unchanged, whereas the pair $\{i,i+1\}$ is absent from the product for $p_T$ and enters the product for $p_{T'}$ with factor $1-1/r_i(T)^2$. Therefore $p_{T'}/p_T=1-1/r_i(T)^2$. Setting $D_\mu:=P_\mu^{1/2}$ immediately gives
+\[
+\big(D_\mu^{-1}\rho_\mu(s_i)D_\mu\big)_{T,T'} = \sqrt{\frac{p_{T'}}{p_T}}\sqrt{1-\frac{1}{r_i(T)^2}} = 1-\frac{1}{r_i(T)^2}, \qquad
+\big(D_\mu^{-1}\rho_\mu(s_i)D_\mu\big)_{T',T} = \sqrt{\frac{p_T}{p_{T'}}}\sqrt{1-\frac{1}{r_i(T)^2}} = 1,
+\]
+and leaves diagonal entries invariant; hence $\rho_\mu^{\mathrm{semi}}(s_i)=D_\mu^{-1}\rho_\mu(s_i)D_\mu$ for all $i=0,\dots,n-2$. Since $\{s_i\}$ generates $\Sn$ and $\rho_\mu(\tau)$ is orthogonal,~(a) holds for all $\tau\in\Sn$. For~(b) and~(c), we have
+\[
+M_\mu(f)+\delta P_\mu = P_\mu\big(D_\mu^{-1}\widehat{f}(\mu)D_\mu + \delta I_{d_\mu}\big) = D_\mu\big(\widehat{f}(\mu)+\delta I_{d_\mu}\big)D_\mu,
+\]
+which lies in $\Q^{d_\mu\times d_\mu}$, is symmetric whenever $f(\tau)=f(\tau^{-1})$, and is congruent over $\R$ to $\widehat{f}(\mu)+\delta I_{d_\mu}$. By Sylvester's law of inertia, positive definiteness is equivalent to all pivots of the exact rational $LDL^T$ factorization over $\Q$ being strictly positive.
+\end{proof}
+
+\subsection{Plancherel-Unitary Consensus ADMM, Clausen FFT, and $\Sym{8}$ Interval Verification}
+To solve the Fourier--Clique SDP efficiently up to $n=8$ ($|\Sym{8}|=40{,}320$), we combine two algorithmic techniques:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Multi-Layer Disjoint-Clique Consensus ADMM:} We partition separated cuts into $L$ layers of pairwise-disjoint cliques (or shortening buckets), introducing consensus variable $x\in\R^{\Sn}$ coupled to $y_0$ (projected onto the symmetric PSD Fourier cone via LAPACK \texttt{dsyev} on each $d_\mu\times d_\mu$ block) and $y_1,\dots,y_L$ (each projected in exact closed form onto independent capped simplices $\{z\ge 0:\sum_{i\in B}z_i\le\alpha_B\}$)~\cite{Boyd2011}. By Plancherel unitarity~\eqref{eq:plancherel}, no linear-system solves occur, and every iterate yields a rigorously repairable dual witness via Theorem~\ref{thm:fourier-clique}.
+  \item \textbf{Clausen Branching FFT ($\Sym{8}\downarrow\Sym{7}$):} Every $\tau\in\Sym{8}$ factors uniquely as $\tau=c_j\pi$ with $\pi\in\Sym{7}$ (fixing $7$) and coset representative $c_j=s_j s_{j+1}\cdots s_6$ ($j=\tau(7)\in\{0,\dots,7\}$)~\cite{Clausen1989,Diaconis1990}. Ordering $\mathrm{SYT}(\mu)$ by the corner box containing $7$ makes $\rho_\mu|_{\Sym{7}}=\bigoplus_{\nu\prec\mu}\rho_\nu$ block-diagonal. Consequently, the unitary Fourier transform on $\Sym{8}$ reduces to a single batched BLAS-3 GEMM against the $5040\times 5040$ unitary matrix $Q_7$ ($203.2\,$MB $=193.8\,$MiB) followed by at most $7$ sparse Givens rotations per block ($d_\mu\le 90$). On an Apple Silicon M-series laptop ($16\,$GB RAM, Apple Clang with Accelerate BLAS), a full forward+inverse $40{,}320$-point $\Sym{8}$ FFT executes in $12.3\,$ms with Plancherel unitarity error $1.18\times 10^{-14}$.
+  \item \textbf{Rigorous $\Sym{8}$ Interval Rump--Gershgorin Certification (Dual and Primal):} Sequential Steinhaus--Johnson--Trotter updates across $40{,}320$ permutations accumulate floating-point drift ($\sim 3\times 10^{-9}$) that makes naive heuristic Weyl margins unsound. Instead, our standalone C++17 verifier computes rigorous IEEE-754 outward-rounded interval enclosures $[\widehat{f}(\mu)]$ (or $[\widehat{x}(\mu)]$ for primal autocorrelations) along a recursive subgroup-tower branching tree $\Sym{1}\subset\Sym{2}\subset\cdots\subset\Sym{8}$ of depth at most $\binom{8}{2}=28$ swaps (same $40{,}319$ total updates, $1000\times$ shorter multiplication chains, max entry radius $\le 1.1\times 10^{-7}$), and certifies strict positive definiteness of $M+\delta I_{d_\mu}$ for every symmetric matrix $M\in[\widehat{f}(\mu)]$ (taking $\delta=0$ for primal certificates) via \emph{Rump--Gershgorin verified Cholesky}~\cite{Rump2006}: for any untrusted approximate factor $L$, writing $M+\delta I_{d_\mu}=LL^T+R$ with $R:=(M+\delta I_{d_\mu})-LL^T\in[R]$, strict interval diagonal dominance $[R]_{ii}^{\mathrm{lo}}>\sum_{j\neq i}\max(|[R]_{ij}^{\mathrm{lo}}|,|[R]_{ij}^{\mathrm{hi}}|)$ proves $R\succ 0$ by Gershgorin's theorem and hence $M+\delta I_{d_\mu}\succ 0$ with zero trust in floating-point eigensolvers or external libraries.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Fourier--Clique SDP Bounds and Independently Certified Upper Bounds on $\AU(n,d)$ ($5\le n\le 8$).}
+\label{tab:certs}
+\small
+\begin{tabular}{@{}cccccccl@{}}
+\toprule
+$(n,d)$ & Singleton & Pure $\vartheta'$ & Multi-Clique & Certified UB & Floor & Active Cuts & Verification Mode \\
+\midrule
+$(5,3)$ & $6$   & $5.0000$   & $4.8955$   & $4.951170$   & $\mathbf{4}$   & $6$ cliques   & Exact $\Q$ $LDL^T$ (6 irreps) \\
+$(6,3)$ & $24$  & $24.0000$  & $24.0000$  & ---          & $24$           & $0$           & Attained by $\Sym{4}\hookrightarrow\Sym{6}$ \\
+$(6,4)$ & $6$   & $4.7112$   & $4.7112$   & $4.723292$   & $\mathbf{4}$   & $0$           & Exact $\Q$ $LDL^T$ (10 irreps) \\
+$(7,3)$ & $120$ & $117.5285$ & $117.4200$ & $117.537691$ & $\mathbf{117}$ & $11$ cliques  & Exact $\Q$ $LDL^T$ (14 irreps) \\
+$(7,4)$ & $24$  & $18.3048$  & $18.3048$  & $18.398987$  & $18$           & $0$           & Exact $\Q$ $LDL^T$ (14 irreps) \\
+$(7,5)$ & $6$   & $4.4023$   & $4.4023$   & $4.422321$   & $\mathbf{4}$   & $0$           & Exact $\Q$ $LDL^T$ (14 irreps) \\
+$(8,3)$ & $720$ & $[719.92,720]$ & ---    & $720.000381$ & $720$          & $0$           & Dual \& Primal Rump--Gershgorin (21 irreps) \\
+$(8,4)$ & $120$ & $103.1367$ & $[95.95,96]$* & $96.000214$ & $\mathbf{96}$ & Shortening*  & Dual \& Primal Rump--Gershgorin \& Thm.~\ref{thm:shortening} \\
+$(8,5)$ & $24$  & $15.4249$  & ---        & ---          & ---            & $0$           & ADMM diagnostic ($\le 12$ by Thm.~\ref{thm:shortening}(a)) \\
+$(8,6)$ & $6$   & $4.3476$   & $4.3476$   & $4.347638$   & $\mathbf{4}$   & $0$           & Dual Rump--Gershgorin (21 irreps) \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{flushleft}
+\footnotesize{All decimal values in ``Certified UB'' are strictly rounded \emph{upward} (e.g., exact rationals $2{,}968{,}320/599{,}519\le 4.951170$ for $(5,3)$ and $19{,}733{,}696{,}640/167{,}892{,}499\le 117.537691$ for $(7,3)$). *For $(8,4)$, \texttt{cert\_8\_4.txt} enforces first- and last-symbol shortening caps ($\alpha=11$ for $a=0$ or $b=7$, and $\alpha=12$ otherwise, using $\AU(7,4)=12$~\cite{Gologlu2015}). Because the constant function $f\equiv 1$ already attains the upper bound $96$ under these caps, and our strictly interior primal certificate \texttt{primal\_8\_4.txt} rigorously proves $\vartheta'_{\mathrm{short}}(\Gamma_U(8,4))\ge 95.951344>95$, adding first/last shortening caps to the Schrijver cone provably cannot yield an integer bound below $96$. Similarly, for $(8,3)$, partitioning $\Sym{8}$ into cliques by the relative order of $6$ fixed symbols gives $\vartheta'(\Gamma_U(8,3))\le 720$, while \texttt{primal\_8\_3.txt} rigorously certifies $\vartheta'(\Gamma_U(8,3))\ge 719.920031>719$.}
+\end{flushleft}
+\end{table}
+
+\begin{remark}[Even/Odd Parity Dichotomy and Proved Integrality Gap in the Schrijver Cone for $d=3$]
+\label{rem:parity}
+Table~\ref{tab:certs} exposes a striking parity phenomenon for minimum distance $d=3$: at odd lengths $n\in\{5,7\}$, Schrijver's bound strictly breaks the Singleton barrier $(n-2)!$, giving $\vartheta'(\Gamma_U(5,3))=5<6$ and $\vartheta'(\Gamma_U(7,3))\approx 117.5285<120$ (with multi-layer clique cuts tightening both further to $4.8955$ and $117.4200$, respectively). By contrast, at even lengths $n\in\{6,8\}$, $\vartheta'(\Gamma_U(6,3))=24$ is attained integrally by $\Sym{4}\hookrightarrow\Sym{6}$, and at $n=8$ our ADMM solver converges to $720.0000$ (residual $7\times 10^{-12}$, with no violated cliques detected), while our strictly interior primal certificate \texttt{primal\_8\_3.txt} rigorously proves
+\[
+719 < 719.920031 \le \vartheta'(\Gamma_U(8,3)) \le 720.
+\]
+Combined with Mathon and Tran van Trung's computational proof that no $\mathrm{PSCA}(8,6,1)$ exists ($\AU(8,3)\le 719$)~\cite{Mathon1999}, this rigorously establishes a \emph{strict integrality gap} $\vartheta'(\Gamma_U(8,3)) > 719 \ge \AU(8,3)$: whereas the 2-point Schrijver SDP alone refutes Singleton-optimal $(5,3)$ and $(7,3)$ codes, capturing the nonexistence of $\mathrm{PSCA}(8,6,1)$ requires higher-order non-2-point obstructions. Whether exact equality $\vartheta'(\Gamma_U(8,3))=720$ holds remains a natural open conjecture (Open Problem~4).
+\end{remark}
+
+% ============================================================================
+\section{Boundary Shortening and Prefix Direct-Sum Decompositions}
+\label{sec:shortening}
+
+We next derive an elementary structural decomposition that strictly beats Schrijver's $\vartheta'$ on intermediate parameters such as $(8,4)$, $(9,5)$, and $(10,6)$.
+
+\begin{theorem}[Puncturing, Prefix Direct-Sum Decomposition, and Boundary Shortening]
+\label{thm:shortening}
+For all integers $n\ge 3$ and $2\le d\le n-1$:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \textbf{Symbol puncturing~\cite{Farnoud2013,Gologlu2015}:} $\AU(n,d) \le \AU(n-1,d-1)$.
+  \item \textbf{Prefix direct-sum decomposition:} Fix $1\le r\le n-1$ and a subset $S\subseteq[n]$ of size $r$. If $\pi,\sigma\in\Sn$ satisfy $\{\pi(0),\dots,\pi(r-1)\}=\{\sigma(0),\dots,\sigma(r-1)\}=S$, then
+  \begin{equation}
+  \label{eq:direct-sum}
+  \dU(\pi,\sigma) = \dU(\pi|_S,\sigma|_S) + \dU(\pi|_{\bar{S}},\sigma|_{\bar{S}}),
+  \end{equation}
+  where $\pi|_S$ and $\pi|_{\bar{S}}$ are the induced permutations on $S$ and $\bar{S}=[n]\setminus S$. Consequently, $\AU(n,d)\le\binom{n}{r}\AU(r\oplus(n-r),d)$, where $\AU(r\oplus(n-r),d)$ is the maximum code size in the $\ell_1$-product metric space $(\Sym{r},\dU)\oplus_{\ell_1}(\Sym{n-r},\dU)$ at minimum distance $d$.
+  \item \textbf{Single- and two-boundary shortening (elementary/folklore):} Specializing~(b) to $r=1$ gives $\AU(n,d) \le n\,\AU(n-1,d)$ (for $d\le n-1$, using $\AU(n-1,n-1)=1$ at $d=n-1$). Applying single-boundary shortening at position $0$ and (via Lemma~\ref{lem:sym}(b)) at position $n-1$ gives $\AU(n,d) \le n(n-1)\,\AU(n-2,d)$ (for $n\ge 4$ and $d\le n-2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Deleting symbol $n-1$ from every codeword of an $(n,d)$ code $\mathcal{C}$ produces permutations $\pi',\sigma'\in\Sym{n-1}$ whose every common subsequence is already a common subsequence of $\pi,\sigma$. Hence $\LCS(\pi',\sigma')\le \LCS(\pi,\sigma)\le n-d=(n-1)-(d-1)$, which yields $\dU(\pi',\sigma')\ge d-1\ge 1$. In particular, puncturing is injective for $d\ge 2$, giving $|\mathcal{C}|\le\AU(n-1,d-1)$.
+
+(b) Because every element of $S$ precedes every element of $\bar{S}$ in both $\pi$ and $\sigma$, any common subsequence of $\pi$ and $\sigma$ splits uniquely into a common subsequence on $S$ followed by a common subsequence on $\bar{S}$, and conversely the concatenation of any two such common subsequences is a common subsequence of $\pi$ and $\sigma$. Hence $\LCS(\pi,\sigma)=\LCS(\pi|_S,\sigma|_S)+\LCS(\pi|_{\bar{S}},\sigma|_{\bar{S}})$, which is equivalent to~\eqref{eq:direct-sum}. Summing over the $\binom{n}{r}$ choices of $S$ yields the stated bound.
+
+(c) Setting $r=1$ in~(b) gives $\dU(\pi|_S,\sigma|_S)=0$, so the subcode $\mathcal{C}_a:=\{\pi\in\mathcal{C}:\pi(0)=a\}$ induces an $(n-1,d)$ Ulam code on $[n]\setminus\{a\}$ of size at most $\AU(n-1,d)$ (for $d=n-1$, no two distinct permutations in $\Sym{n-1}$ have distance $n-1$, so $|\mathcal{C}_a|\le 1=\AU(n-1,n-1)$). Summing over $a\in[n]$ yields $|\mathcal{C}|\le n\,\AU(n-1,d)$. Applying the same argument to the last position $n-1$ of each $\mathcal{C}_a$ (equivalently reversing each suffix via Lemma~\ref{lem:sym}(b)) yields $|\mathcal{C}|\le n(n-1)\,\AU(n-2,d)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:96}
+Using $\AU(7,4)=12$~\cite{Gologlu2015}, Theorem~\ref{thm:shortening}(c) and~(a) immediately yield
+\[
+\AU(8,4)\le 96,\qquad \AU(9,5)\le 96,\qquad \AU(10,6)\le 96,
+\]
+and more generally $\AU(k+4,k)\le 96$ for every $k\ge 4$, strictly improving the Singleton bound $5!=120$ by $20\%$ along the entire diagonal $n-d=4$ starting at $n=8$.
+\end{corollary}
+
+% ============================================================================
+\section{Lexicographic-Product LCS-Multiplicativity and Infinite Algebraic Families}
+\label{sec:product}
+
+For integers $a_1,a_2\ge 2$ and permutations $\pi_1\in\Sym{a_1}$, $\pi_2\in\Sym{a_2}$, define their \emph{lexicographic (Kronecker/inflation) product} $\pi_1\otimes\pi_2\in\Sym{a_1 a_2}$ explicitly by
+\begin{equation}
+\label{eq:lex-def}
+(\pi_1\otimes\pi_2)(i\,a_2 + j) := \pi_1(i)\,a_2 + \pi_2(j) \qquad (0\le i < a_1,\; 0\le j < a_2).
+\end{equation}
+Equivalently, identifying $[a_1]\times[a_2]\cong[a_1 a_2]$ via $(x,y)\mapsto x a_2 + y$, $\pi_1\otimes\pi_2$ is the diagonal embedding of the direct product $\Sym{a_1}\times\Sym{a_2}$ into the wreath product $\Sym{a_2}\wr\Sym{a_1}\le\Sym{a_1 a_2}$ (ordering pairs $(x,y)$ into $a_1$ contiguous blocks indexed by $\pi_1(0),\dots,\pi_1(a_1-1)$, with each block internally ordered by $\pi_2$). Iterating~\eqref{eq:lex-def} defines $\pi_1\otimes\cdots\otimes\pi_r\in\Sym{a_1\cdots a_r}$; relabeling the domain $[a_1]\times\cdots\times[a_r]\to[n]$ by any other bijection acts on the left and therefore preserves all pairwise Ulam distances by Lemma~\ref{lem:sym}(a).
+
+\begin{theorem}[Exact LCS-Multiplicativity of Lexicographic Products]
+\label{thm:product}
+For all $a_1,\dots,a_r\ge 2$ and all $\pi_j,\sigma_j\in\Sym{a_j}$ ($1\le j\le r$),
+\begin{equation}
+\label{eq:lcs-mult}
+\LCS(\pi_1\otimes\cdots\otimes\pi_r,\;\sigma_1\otimes\cdots\otimes\sigma_r) = \prod_{j=1}^r \LCS(\pi_j,\sigma_j).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By induction on $r$, it suffices to prove the $r=2$ case: $\LCS(\pi_1\otimes\pi_2,\sigma_1\otimes\sigma_2)=\LCS(\pi_1,\sigma_1)\cdot\LCS(\pi_2,\sigma_2)$. Write each symbol $x a_2 + y\in[a_1 a_2]$ as the pair $(x,y)\in[a_1]\times[a_2]$.
+
+\emph{Lower bound ($\ge$):} Let $x_1,\dots,x_{L_1}$ be a common subsequence of $\pi_1,\sigma_1$ of length $L_1=\LCS(\pi_1,\sigma_1)$, and let $y_1,\dots,y_{L_2}$ be a common subsequence of $\pi_2,\sigma_2$ of length $L_2=\LCS(\pi_2,\sigma_2)$. By~\eqref{eq:lex-def}, the $L_1 L_2$ pairs $(x_u,y_v)$ ordered lexicographically by $(u,v)$ appear in that exact relative order in both $\pi_1\otimes\pi_2$ and $\sigma_1\otimes\sigma_2$.
+
+\emph{Upper bound ($\le$):} Let $S=((u_1,v_1),\dots,(u_t,v_t))$ be any common subsequence of $\pi_1\otimes\pi_2$ and $\sigma_1\otimes\sigma_2$. For each $x\in[a_1]$, all pairs with first coordinate $x$ form a contiguous block of length $a_2$ in both $\pi_1\otimes\pi_2$ and $\sigma_1\otimes\sigma_2$. Hence, within $S$, all occurrences of any given first coordinate $x$ must appear consecutively as a single run $S_x$. Consequently, the distinct first coordinates $X=(x_1,\dots,x_s)$ appearing in $S$ occur in the same relative order in $\pi_1$ and $\sigma_1$, so $s\le\LCS(\pi_1,\sigma_1)$. Moreover, within each run $S_x$, the second coordinates form a common subsequence of $\pi_2$ and $\sigma_2$, so $|S_x|\le\LCS(\pi_2,\sigma_2)$. Summing over $x\in X$ yields $t=\sum_{x\in X}|S_x|\le s\cdot\LCS(\pi_2,\sigma_2)\le \LCS(\pi_1,\sigma_1)\cdot\LCS(\pi_2,\sigma_2)$.
+\end{proof}
+
+Theorem~\ref{thm:product} yields two immediate infinite-family corollaries of independent interest.
+
+\begin{corollary}[Binary-Code Lifting and Unified Derivation of the Cubic Threshold]
+\label{cor:L3}
+For any integers $L\ge 2$, $r\ge 2$, $1\le s<r$, and $L^s < n \le L^r$,
+\begin{equation}
+\label{eq:binary-lift}
+\AU(n,\, n - L^s) \ge A_2(r,\, r - s),
+\end{equation}
+where $A_2(r,d_H)$ is the maximum size of a binary code of length $r$ and minimum Hamming distance $d_H$. In particular, setting $r=3,s=1$ immediately recovers the sharp cubic threshold of Beame, Blais, and Huynh-Ngoc~\cite{Beame2009}:
+\begin{equation}
+\label{eq:L3-transition}
+\AU(L^3,\, L^3 - L) \ge 4 \qquad \text{whereas} \qquad \AU(L^3 + 1,\, L^3 + 1 - L) = 2,
+\end{equation}
+which at $L=2$ matches $\AU(8,6)=4$~\cite{Gologlu2015} (independently certified on the upper side in Table~\ref{tab:certs}).
+\end{corollary}
+
+\begin{proof}
+Take $a_1=\dots=a_r=L$ and map each binary codeword $u\in\{+1,-1\}^r$ to $\pi_u:=\tau_{u_1}\otimes\cdots\otimes\tau_{u_r}\in\Sym{L^r}$, where $\tau_{+1}=\id_L$ and $\tau_{-1}=r_L$ (the reversal on $[L]$). Since $\LCS(\tau_a,\tau_b)=L$ if $a=b$ and $1$ if $a\neq b$, Theorem~\ref{thm:product} yields $\LCS(\pi_u,\pi_v)=L^{r-d_H(u,v)}$. Taking an optimal binary code of length $r$ and minimum Hamming distance $r-s$ produces $A_2(r,r-s)$ permutations in $\Sym{L^r}$ with pairwise $\LCS\le L^s$, hence $\dU\ge L^r-L^s$. For any $n$ satisfying $L^s < n \le L^r$, puncturing arbitrary $L^r-n$ symbols never increases $\LCS$, so every distinct pair retains $\LCS\le L^s$ and thus $\dU\ge n-L^s\ge 1$ (ensuring puncturing is injective), giving $\AU(n,n-L^s)\ge A_2(r,r-s)$. Setting $r=3,s=1$ uses the even-weight code $\{(+++),(+--),(-+-),(--+)\}$ of size $A_2(3,2)=4$, giving $\AU(L^3,L^3-L)\ge 4$.
+
+For the second half of~\eqref{eq:L3-transition}, the pair $\{\id_n,r_n\}$ gives $\AU(n,n-L)\ge 2$ for every $n\ge L+1$. Conversely, $\AU(n,n-L)\le 2$ for $n\ge L^3+1$ follows from the 3-permutation Mirsky/Erd\H{o}s--Szekeres bound~\cite{Beame2009}: if $\pi_1,\pi_2,\pi_3\in\Sym{n}$ have pairwise $\LCS\le L$, labeling each symbol $x\in[n]$ by the pair $(a_x,b_x)\in\{1,\dots,L\}^2$ of maximum common subsequence lengths ending at $x$ for $(\pi_1,\pi_2)$ and $(\pi_1,\pi_3)$ partitions $[n]$ into $L^2$ fibers; on each fiber, if $x$ precedes $y$ in $\pi_1$, then $x$ must follow $y$ in both $\pi_2$ and $\pi_3$ (otherwise appending $y$ would extend the LCS ending at $x$), so $\pi_2$ and $\pi_3$ agree on the fiber, forcing each fiber to have size at most $\LCS(\pi_2,\pi_3)\le L$ and hence $n\le L^3$.
+\end{proof}
+
+\begin{corollary}[MDS / Reed--Solomon Lexicographic-Product Ulam Codes]
+\label{cor:mds}
+Let $m\ge 2$ and $1\le L_0<m$, and let $q$ be any prime power satisfying $q\le\AU(m,m-L_0)$. Then for every $1\le d_H\le r\le q+1$,
+\begin{equation}
+\label{eq:mds-product}
+\AU\!\big(m^r,\; m^r - m^{r-d_H}L_0^{d_H}\big) \ge q^{\,r-d_H+1}.
+\end{equation}
+Furthermore, if a received permutation in the image $\Sym{m}^{\otimes r}\hookrightarrow\Sym{m^r}$ suffers up to $t=\lfloor(d_H-1)/2\rfloor$ \emph{coordinate-level block substitution errors} (replacing at most $t$ inner permutations $\gamma_{c_j}$ by arbitrary permutations in $\Sym{m}$), then encoding and exact recovery of the transmitted codeword execute in time polynomial in the blocklength $N=m^r$ (with $O(r^2)$ $\F_q$-operations for Reed--Solomon decoding).
+\end{corollary}
+
+\begin{proof}
+Fix a subset $\mathcal{C}_0=\{\gamma_0,\dots,\gamma_{q-1}\}\subseteq\Sym{m}$ with pairwise $\LCS\le L_0$, and let $\mathcal{R}\subseteq\F_q^r$ be an extended $[r,r-d_H+1,d_H]_q$ Reed--Solomon MDS code of size $q^{r-d_H+1}$. Map each $c=(c_1,\dots,c_r)\in\mathcal{R}$ to $\Phi(c):=\gamma_{c_1}\otimes\cdots\otimes\gamma_{c_r}\in\Sym{m^r}$. Distinct $c,c'\in\mathcal{R}$ agree in at most $r-d_H$ coordinates (contributing factor $m$ each) and differ in at least $d_H$ coordinates (contributing factor $\le L_0$ each). By Theorem~\ref{thm:product}, $\LCS(\Phi(c),\Phi(c'))\le m^{r-d_H}L_0^{d_H}$, yielding~\eqref{eq:mds-product}. For decoding under coordinate-level block substitutions, given $\tilde{\pi}=\tilde{\gamma}_1\otimes\cdots\otimes\tilde{\gamma}_r\in\Sym{m}^{\otimes r}$, the $j$-th factor $\tilde{\gamma}_j\in\Sym{m}$ is extracted in $O(m)$ lookups directly from the base-$m$ digits of $\tilde{\pi}(k\cdot m^{r-j})$ ($0\le k<m$) and mapped to $y_j\in\F_q$ (or an erasure flag if $\tilde{\gamma}_j\notin\mathcal{C}_0$). Since at most $t$ coordinates differ from $c\in\mathcal{R}$, standard Berlekamp--Massey / Welch--Berlekamp Reed--Solomon decoding recovers $c$ uniquely in $O(r^2)$ field operations, and re-evaluating $\Phi(c)$ takes $O(r\,m^r)$ time.
+\end{proof}
+
+Notice that Corollary~\ref{cor:mds} directly amplifies every finite-length record established in Section~\ref{sec:constructions}: e.g., our new codes $\AU(7,3)\ge 72$, $\AU(8,4)\ge 48$, and $\AU(8,3)\ge 384$ instantiate~\eqref{eq:mds-product} with prime powers $q=71$ ($m=7,L_0=4$), $q=47$ ($m=8,L_0=4$), and $q=383$ ($m=8,L_0=5$), respectively.
+
+% ============================================================================
+\section{Left-Invariant Subgroup-Coset Constructions and Updated Bounds Table}
+\label{sec:constructions}
+
+\subsection{Subgroup-Coset Quotient Reduction}
+By Lemma~\ref{lem:sym}(a), left multiplication by any subgroup $H\le\Sn$ acts by automorphisms on $\Gamma_U(n,d)$. A union of right cosets $\mathcal{C}=\bigcup_{i=1}^s H g_i$ has minimum Ulam distance at least $d$ if and only if:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \emph{Admissibility:} Each coset representative $g_i$ satisfies $\min_{h\in H\setminus\{\id\}}\dU(g_i,h g_i)=n-\max_{h\in H\setminus\{\id\}}\LIS(g_i^{-1}hg_i)\ge d$;
+  \item \emph{Compatibility:} Every pair $i\neq j$ satisfies $\min_{h\in H}\dU(g_i,hg_j)\ge d$.
+\end{enumerate}
+Thus searching for $H$-left-invariant $(n,d)$ codes reduces to finding a maximum independent set in the quotient graph $\Gamma_U(n,d)/H$ on the admissible right cosets (at most $n!/|H|$ vertices), multiplying the independent set size by $|H|$.
+
+\subsection{Improving $\AU(7,3)$ to $72$ and Explicit Algebraic Constructions for $7\le n\le 10$}
+A natural strategy for constructing $(n,d)$ codes is \emph{single-symbol lifting}: taking an optimal $(n-1,d-1)$ code $\mathcal{B}\subseteq\Sym{n-1}$ and inserting symbol $n-1$ at a chosen position $p(\pi)\in\{0,\dots,n-1\}$ for a maximum compatible subset of $\pi\in\mathcal{B}$. Experimentally, heuristic breakout local search lifting Levenshtein's optimal $(6,2)$ code of size $120$ across all six syndrome residues $r\in\{0,\dots,5\}$ stalled at size $59$---matching the 2015 computational lower bound of G\"olo\u{g}lu et al.~\cite{Gologlu2015}---and lifting Levenshtein's $(7,2)$ code of size $720$ to $(8,3)$ stalled at $271$.
+
+In sharp contrast, our subgroup-coset quotient search bypasses this barrier and produces explicit algebraic codes exceeding Gilbert--Varshamov baselines ($\lceil n!/|B_U(n,d-1)|\rceil$, computed via the exact RSK ball-volume formula $|B_U(n,r)|=\sum_{\lambda\vdash n,\,\lambda_1\ge n-r}(f^\lambda)^2$~\cite{Kong2019}) by factors of $3\times$ to $13.7\times$ (note that full tables from~\cite{Bereg2026} were unavailable for direct entry-by-entry comparison at $n\in\{8,9,10\}$):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{$\AU(7,3)\ge 72$ ($+14.3\%$ over $63$~\cite{Dawson1984}, $+22.0\%$ over $59$~\cite{Gologlu2015}, $6\times$ GV $=12$):} Taking $H\cong A_4$ acting transitively on $\{0,\dots,5\}$ and fixing symbol $6$, generated by $(0,1,2)(3,4,5)$ and $(0,3)(1,4)$ (element order profile $\{1^1,2^3,3^8\}$), yields $212$ admissible right cosets in $\Sym{7}$ at $d=3$, within which we find $6$ pairwise-compatible cosets producing a verified $(7,3)$ Ulam code (\texttt{code\_7\_3.txt}) of size $6\times 12 = \mathbf{72}$ (pairwise distance distribution $\{3:1356,\,4:924,\,5:276\}$). Remarkably, symbol $6$ appears exactly $12$ times in each of the six outer positions $\{0,1,2,4,5,6\}$ and \emph{never} in the central position $3$. The same cardinality $72$ is independently achieved by $12$ cosets of $C_6=\langle(0,1,2,3,4,5)\rangle$, $18$ cosets of $C_4=\langle(0,1,2,3)(4,5)\rangle$, and $6$ cosets of $D_6$ (order $12$) on $\{0,\dots,5\}$. Unfrozen 8-thread breakout local search starting from this $72$-codeword seed confirmed it as a tight local maximum in $\Gamma_U(7,3)$.
+  \item \textbf{$\AU(8,3)\ge 384$ ($8.3\times$ GV $=46$) and new $\GL(2,3)$ realization of $\AU(8,4)\ge 48$:} In $\Sym{8}$, six compatible cosets of the order-$64$ transitive $2$-group $G_{64}=\langle(0,1,2,3,4,5,6,7),(1,3)(5,7),(1,5)(3,7)\rangle$ (order profile $\{1^1,2^{19},4^{28},8^{16}\}$) yield a completely Latin-balanced $(8,3)$ code (\texttt{code\_8\_3.txt}) of size $384$ (every symbol appears in every position exactly $48$ times; also attained by $8$ cosets of $C_2^3\rtimes\Sym{3}$ and $\Sym{4}\times C_2$). At $d=4$, matching the 1984 directed-packing lower bound $DD(5,8,8)\ge 48$~\cite{Dawson1984} while tightening the upper bound to $\le 96$, we obtain two structured algebraic realizations of size $48$: three cosets of $D_8$ of order $16$ (\texttt{code\_8\_4.txt}), and notably a \emph{single right coset} of $\GL(2,3)$ acting on $\F_3^2\setminus\{0\}$ (\texttt{code\_8\_4\_GL23.txt}, whose Sylow $2$-subgroup $SD_{16}$ contains $D_4$, $Q_8$, and $C_8$).
+  \item \textbf{$\AU(8,5)\ge 10$ (equidistant, $5\times$ GV $=2$):} Breakout maximum-clique search on the $15{,}767$-vertex residual compatibility graph $G_{\mathrm{res}}(8,5)$ discovers an \emph{equidistant} $(8,5)$ Ulam code (\texttt{code\_8\_5.txt}) of size $10$ in which all $\binom{10}{2}=45$ distinct pairs lie at exact Ulam distance $5$.
+  \item \textbf{Higher lengths $n=9,10$:} On $\Sym{9}$, nine cosets of $\ASL(2,3)$ (order $216$) yield $\AU(9,3)\ge 1944$ ($8.5\times$ GV $=230$); four cosets of $C_3^2\rtimes D_4$ (order $72$, and also eight cosets of $\Sym{3}\times\Sym{3}$) yield $\AU(9,4)\ge 288$ ($13.7\times$ GV $=21$); two cosets of $D_8$ (order $16$) yield $\AU(9,5)\ge 32$ ($8\times$ GV $=4$); and a single coset of $C_9$ recovers Julian's bound $\AU(9,6)\ge 9$~\cite{Julian2019}. On $\Sym{10}$ ($3{,}628{,}800$ permutations), sixteen cosets of $\PGL(2,9)$ (order $720$) yield $\AU(10,3)\ge 11{,}520$ ($8.3\times$ GV $=1395$, exhaustively verified over all $66{,}349{,}440$ pairs); three cosets of $\PSL(2,9)$ (order $360$) yield $\AU(10,4)\ge 1080$ ($12.1\times$ GV $=89$); a single coset of $\Sym{5}$ acting on the $\binom{5}{2}=10$ edges of $K_5$ recovers Julian's bound $\AU(10,5)\ge 120$~\cite{Julian2019} (shown tight in distance by Corollary~\ref{cor:96}); a single coset of $D_{10}$ (order $20$) yields $\AU(10,6)\ge 20$ ($6.7\times$ GV $=3$); and randomized search yields $\AU(10,7)\ge 6$ ($3\times$ GV $=2$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary Table of Bounds on $\AU(n,d)$ for $4\le n\le 10$ (integrating prior bounds from~\cite{Dawson1984,Levenshtein1992,Mathon1999,Beame2009,Farnoud2013,Gologlu2015,Julian2019,Kong2019,Gentle2025} and Gilbert--Varshamov baselines $\mathrm{GV}=\lceil n!/|B_U(n,d-1)|\rceil$; bounds proved to strictly improve all accessible prior literature in \textbf{bold}, and our explicit coset lower bounds at $n\ge 8$ pending table comparison with~\cite{Bereg2026} marked with $^{\circ}$).}
+\label{tab:master}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}c|cccccccc@{}}
+\toprule
+$n \setminus d$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+\midrule
+$4$ & $6$ & $2$ & --- & --- & --- & --- & --- & --- \\
+$5$ & $24$ & $4^{\dagger}$ & $2$ & --- & --- & --- & --- & --- \\
+$6$ & $120$ & $24$ & $4^{\dagger}$ & $2$ & --- & --- & --- & --- \\
+$7$ & $720$ & $\mathbf{72\text{--}117}^{\dagger}$ & $12$ & $4^{\dagger}$ & $2$ & --- & --- & --- \\
+    &       & \scriptsize{(prev.\ $63$~\cite{Dawson1984}, $59$~\cite{Gologlu2015}; $\le 119$)} & & & & & & \\
+$8$ & $5040$ & $384^{\circ}\text{--}719^{\ast}$ & $48\text{--}\mathbf{96}^{\ddagger}$ & $10^{\circ}\text{--}12$ & $4^{\S}$ & $2$ & --- & --- \\
+    &        & \scriptsize{(GV $46$; $\le 719$)} & \scriptsize{($48$~\cite{Dawson1984}; prev.\ $\le 119$)} & \scriptsize{(GV $2$; $\le 12$)} & & & & \\
+$9$ & $40320$ & $1944^{\circ}\text{--}5040$ & $288^{\circ}\text{--}719^{\ast}$ & $32^{\circ}\text{--}\mathbf{96}^{\ddagger}$ & $9\text{--}12$ & $2$ & $2$ & --- \\
+    &         & \scriptsize{(GV $230$)} & \scriptsize{(GV $21$; $\le 719$)} & \scriptsize{(GV $4$; prev.\ $\le 119$)} & \scriptsize{($9$~\cite{Julian2019})} & & & \\
+$10$ & $362880$ & $11520^{\circ}\text{--}40320$ & $1080^{\circ}\text{--}5039^{\ast}$ & $120\text{--}719^{\ast}$ & $20^{\circ}\text{--}\mathbf{96}^{\ddagger}$ & $6^{\circ}\text{--}12$ & $2$ & $2$ \\
+     &          & \scriptsize{(GV $1395$)} & \scriptsize{(GV $89$; $\le 5039$)} & \scriptsize{($120$~\cite{Julian2019})} & \scriptsize{(GV $3$; prev.\ $\le 119$)} & \scriptsize{(GV $2$; $\le 12$)} & & \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{flushleft}
+\footnotesize{$^{\dagger}$Upper bound certified in 100\% exact rational arithmetic over $\Q$ via Theorem~\ref{thm:seminormal}. $^{\ddagger}$Upper bound $\le 96$ proved combinatorially via Theorem~\ref{thm:shortening} (Corollary~\ref{cor:96}). $^{\S}$Exact equality $\AU(8,6)=4$~\cite{Gologlu2015}, independently reproved via Corollary~\ref{cor:L3} (LB) and our rigorous Rump--Gershgorin $\Sym{8}$ Fourier certificate $\le 4.347638$ (UB). $^{\ast}$Upper bounds $\AU(8,3)\le 719$ (and via puncturing $\AU(9,4),\AU(10,5)\le 719$) follow from the nonexistence of $\mathrm{PSCA}(8,6,1)$~\cite{Mathon1999}; $\AU(10,4)\le 5039$ follows from the nonexistence of $\mathrm{SCA}(7!;7,10)$~\cite{Gentle2025}. $^{\circ}$Verified explicit subgroup-coset lower bounds from Section~\ref{sec:constructions} (full tables of~\cite{Bereg2026} unavailable at drafting). Note that $d=2$ equals $(n-1)!$~\cite{Levenshtein1992}, and $d=n-2$ equals $2$ for $n\ge 9$~\cite{Beame2009}.}
+\end{flushleft}
+\end{table}
+
+\subsection{Single-Group Algebraic Families: Projective Linear and Johnson Edge-Action Codes}
+Our systematic sweep uncovered two remarkably regular families of \emph{single-coset} group codes $H g\subseteq\Sn$ whose minimum Ulam distance scales with group parameters (Table~\ref{tab:single-group}):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Projective Linear Family $\PGL(2,q)\curvearrowright\mathrm{PG}(1,q)$:} For all five consecutive odd prime powers $q\in\{7,9,11,13,17\}$ ($n=q+1$), there exists an explicit ordering $g\in\Sym{q+1}$ of $\F_q\cup\{\infty\}$ such that the single coset $\PGL(2,q)g$ of size $q(q^2-1)$ achieves $\dU\ge(q-1)/2$, attaining $\dU=3,4,5,6,9$, respectively (already surpassing $(q-1)/2=8$ at $q=17$). Intriguingly, at the smaller boundary $q=5$ ($n=6$), an exhaustive check over all $6!=720$ orderings proves that $\PGL(2,5)$ (order $120$) achieves at most $\dU=1$ (indeed no subgroup of order $120$ in $\Sym{6}$ yields a $(6,2)$ code), whereas the index-$2$ subgroup $\PSL(2,5)$ (order $60$) achieves $\dU=2=(5-1)/2$.
+  \item \textbf{Johnson Edge-Action Family $\Sym{m}\curvearrowright\binom{[m]}{2}$:} Extending the Singleton-optimal code $\Sym{4}\hookrightarrow\Sym{6}$ ($\dU=3$)~\cite{Mathon1999} and Julian's $\Sym{5}$ transposition-action code ($\dU=5$ on $n=10$)~\cite{Julian2019}, the induced action of $\Sym{m}$ on the $n=\binom{m}{2}$ edges of the complete graph $K_m$ (size $m!$) admits an explicit edge ordering achieving $\dU=2m-5$ for all four consecutive values $m\in\{4,5,6,7\}$, while $A_6\curvearrowright\binom{[6]}{2}$ (size $360$) achieves $\dU=8$ on $n=15$. Notably, $\dU=2m-5$ is proved \emph{tight} at $m=4$ (Singleton bound $\AU(6,4)\le 6<24$) and at $m=5$ by our own Corollary~\ref{cor:96} ($\AU(10,6)\le 96<120=5!$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Independently Verified Single-Coset Algebraic Group Ulam Codes $H g\subseteq\Sn$.}
+\label{tab:single-group}
+\small
+\begin{tabular}{@{}lcrrcl@{}}
+\toprule
+Group $H$ & Action Domain & $n$ & $|H|$ & Exact $\dU$ & Family / Remark \\
+\midrule
+$\Sym{4}$ & $\binom{[4]}{2}$ (edges of $K_4$) & $6$ & $24$ & $3$ & Johnson $2m-5$ ($m=4$), Singleton-optimal \\
+$\PSL(2,5)$ & $\mathrm{PG}(1,5)$ & $6$ & $60$ & $2$ & Index-$2$ projective ($\PGL(2,5)$ exhaustively has $\dU=1$) \\
+$\PGL(2,7)$ & $\mathrm{PG}(1,7)$ & $8$ & $336$ & $3$ & Projective $\ge (q-1)/2$ ($q=7$) \\
+$\GL(2,3)$ & $\F_3^2\setminus\{0\}$ & $8$ & $48$ & $4$ & Matches best $(8,4)$ lower bound (\texttt{code\_8\_4\_GL23.txt}) \\
+$\PGammaL(2,8)$ & $\mathrm{PG}(1,8)$ & $9$ & $1512$ & $3$ & Semilinear projective \\
+$C_9$ & Regular on $[9]$ & $9$ & $9$ & $6$ & Recovers Julian~\cite{Julian2019} (\texttt{code\_9\_6.txt}) \\
+$\PGL(2,9), M_{10}$ & $\mathrm{PG}(1,9)$ & $10$ & $720$ & $4$ & Projective ($q=9$) \& Mathieu $M_{10}$ \\
+$\Sym{5}$ & $\binom{[5]}{2}$ (edges of $K_5$) & $10$ & $120$ & $5$ & Johnson $2m-5$ ($m=5$, cf.~\cite{Julian2019}), tight by Cor.~\ref{cor:96} \\
+$M_{11}$ & $4$-transitive on $[11]$ & $11$ & $7920$ & $3$ & Sporadic Mathieu group \\
+$\PGL(2,11)$ & $\mathrm{PG}(1,11)$ & $12$ & $1320$ & $5$ & Projective $\ge (q-1)/2$ ($q=11$) \\
+$\PGL(2,13)$ & $\mathrm{PG}(1,13)$ & $14$ & $2184$ & $6$ & Projective $\ge (q-1)/2$ ($q=13$) \\
+$\Sym{6}$ & $\binom{[6]}{2}$ (edges of $K_6$) & $15$ & $720$ & $7$ & Johnson $2m-5$ ($m=6$) \\
+$A_6$ & $\binom{[6]}{2}$ (edges of $K_6$) & $15$ & $360$ & $8$ & Alternating Johnson edge action \\
+$\PGL(2,17)$ & $\mathrm{PG}(1,17)$ & $18$ & $4896$ & $9$ & Projective ($q=17$, exceeds $(q-1)/2=8$) \\
+$\Sym{7}$ & $\binom{[7]}{2}$ (edges of $K_7$) & $21$ & $5040$ & $9$ & Johnson $2m-5$ ($m=7$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Independent Verification Protocol and Reproducibility}
+\label{sec:verify}
+
+Every lower-bound code in Table~\ref{tab:master}, every single-coset group code in Table~\ref{tab:single-group}, and every certified upper bound in Table~\ref{tab:certs} is verified by portable, zero-external-dependency programs written independently from our search and ADMM solvers:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Lower-Bound \& Single-Group Verification (\texttt{verify/verify\_all\_codes.py} and \texttt{verify/verify\_s8\_and\_large\_code.cpp}):} Every saved code file in \texttt{data/} is parsed from scratch, verified to consist of strictly distinct valid permutations of $[n]$, and exhaustively checked over all $\binom{M}{2}$ pairs (including all $66{,}349{,}440$ pairs of the $11{,}520$-codeword $(10,3)$ code in $0.54\,$s). Every row of Table~\ref{tab:single-group} is independently reconstructed from explicit generators, rigorously verified for full subgroup closure (identity, inverses, and closure under left multiplication by a generating set $S$ with $\langle S\rangle=H$), and verified across all pairs for $|H|\le 400$ and across all $|H|-1$ non-identity elements (using proved left-invariance and subgroup closure) for $|H|>400$, alongside an exhaustive $720$-ordering check confirming $\max_g\dU(\PGL(2,5)g)=1$.
+  \item \textbf{Exact Rational $\Q$ Upper-Bound Proofs (\texttt{verify/verify\_rational\_certs.py}):} Using only Python's exact \texttt{fractions.Fraction} and arbitrary-precision integers (zero floating-point operations in the proof path), the verifier constructs Young's seminormal representations $\rho_\mu^{\mathrm{semi}}$ and closed-form metric $P_\mu$ from~\eqref{eq:pT-closed}, verifies all Coxeter relations ($s_i^2=I$, braid relations, and far-commutation $s_i s_j=s_j s_i$ for $|i-j|\ge 2$) on every basis vector, verifies exact $P_\mu$-symmetry and Peter--Weyl completeness $\sum_\mu d_\mu^2=n!$, checks all active clique cuts for distinctness, validity, and pairwise clique membership, traverses $\Sn$ via Steinhaus--Johnson--Trotter updates in exact scaled integer arithmetic (asserting exact divisibility on every operation), and certifies strict positive definiteness of $M_\mu(f)+\delta P_\mu$ for all nontrivial irreps via exact rational $LDL^T$ factorization. All five certificates for $n\in\{5,6,7\}$ pass in $17\,$s total.
+  \item \textbf{Rigorous $\Sym{8}$ Interval Rump--Gershgorin Verification (Dual \& Primal, \texttt{verify/verify\_s8\_and\_large\_code.cpp}):} Compiled with standard C++17 (\texttt{-O2 -fno-fast-math -ffp-contract=off -pthread}, zero external libraries), the verifier constructs bit-for-bit exact four-fold symmetric dual functions $f$ (and primal autocorrelations $x$), validates all cuts and shortening-bucket sums in interval arithmetic, computes rigorous outward-rounded IEEE-754 interval enclosures via the depth-$\le 28$ subgroup branching tree across all $21$ nontrivial irreps, and certifies strict positive definiteness via Rump--Gershgorin verified Cholesky~\cite{Rump2006} (with $\delta=0$ for primal certificates). All three dual certificates (\texttt{cert\_8\_6}, \texttt{cert\_8\_4}, \texttt{cert\_8\_3}) and both strictly interior primal certificates (\texttt{primal\_8\_3} proving $\vartheta'(\Gamma_U(8,3))\ge 719.920031>719$, and \texttt{primal\_8\_4} proving $\vartheta'_{\mathrm{short}}(\Gamma_U(8,4))\ge 95.951344>95$) pass in $65\,$s total.
+\end{enumerate}
+
+% ============================================================================
+\section{Open Problems and Conjectures}
+\label{sec:open}
+
+Our results naturally motivate four concrete open problems:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Projective Linear Ulam Distance Conjecture:} Does $\PGL(2,q)$ acting on $\mathrm{PG}(1,q)$ admit an ordering $g\in\Sym{q+1}$ with minimum Ulam distance $\dU\ge(q-1)/2$ for every odd prime power $q\ge 7$? (Verified for $q\in\{7,9,11,13,17\}$ and disproved at $q=5$; moreover, the jump to $\dU=9>(17-1)/2$ at $q=17$ together with the $\LIS\sim 2\sqrt{q}$ heuristic for random orderings suggests that $q+1-O(\sqrt{q\log q})$ may be achievable asymptotically.)
+  \item \textbf{Johnson Edge-Action Distance Conjecture:} Does $\Sym{m}$ acting on $\binom{[m]}{2}$ admit an edge ordering with $\dU(\Sym{m}g)\ge 2m-5$ for every $m\ge 4$? (Verified for $m\in\{4,5,6,7\}$ and tight at $m=4,5$; since every transposition fixes $\binom{m-2}{2}+1$ edges, no ordering can exceed $\dU\le 2m-4$, placing $2m-5$ within $1$ of the transposition ceiling.)
+  \item \textbf{Exact Determination of $\AU(8,5)\in\{10,11,12\}$ and $\AU(7,3)\in[72,117]$:} Does an $(8,5)$ code of size $11$ or $12$ exist, or is our equidistant size-$10$ code optimal? On $(7,3)$, closing the remaining gap between $72$ and $117$ will likely require 3-point Terwilliger/Lasserre hierarchy SDPs on $\Sym{7}$ or exact branch-and-cut decomposition.
+  \item \textbf{Even/Odd Parity of $\vartheta'(\Gamma_U(n,3))$:} Does exact equality $\vartheta'(\Gamma_U(8,3))=720$ hold, and more generally does the fractional Singleton barrier $\vartheta'(\Gamma_U(n,3))=(n-2)!$ persist for all even $n\ge 6$ (next test case $n=10$), while strictly breaking $(n-2)!$ for all odd $n\ge 5$?
+\end{enumerate}
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Abdollahi2026}
+A.~Abdollahi, J.~Bagherian, F.~Jafari, M.~Khatami, A.~Orak, F.~Parvaresh, and R.~Sobhani,
+``Rank-modulation codes for DNA storage in shotgun sequencing: Structure and distance properties,''
+\emph{Discrete Mathematics}, vol.~349, no.~11, art.~115253, Nov.~2026.
+
+\bibitem{Abiad2026}
+A.~Abiad, D.~Jaramillo-Velez, K.~D.~Morris, and J.~Rosenthal,
+``Permutation codes via spectral graph theory,''
+\emph{arXiv preprint arXiv:2611.14819}, Nov.~2026.
+
+\bibitem{Beame2009}
+P.~Beame, E.~Blais, and D.-T.~Huynh-Ngoc,
+``Longest common subsequences in sets of permutations,''
+\emph{arXiv preprint arXiv:0904.1615}, Apr.~2009.
+
+\bibitem{Bereg2026}
+S.~Bereg, M.~S.~Miah, and M.~S.~Islam,
+``New lower bounds for permutation codes in the Ulam metric,''
+in \emph{Algorithms and Discrete Applied Mathematics (CALDAM 2026)},
+Lecture Notes in Computer Science, vol.~16445, pp.~43--56, Springer, Feb.~2026.
+
+\bibitem{Boyd2011}
+S.~Boyd, N.~Parikh, E.~Chu, B.~Peleato, and J.~Eckstein,
+``Distributed optimization and statistical learning via the alternating direction method of multipliers,''
+\emph{Foundations and Trends in Machine Learning}, vol.~3, no.~1, pp.~1--122, 2011.
+
+\bibitem{Buzaglo2015}
+S.~Buzaglo and T.~Etzion,
+``Bounds on the size of permutation codes with the Kendall $\tau$-metric,''
+\emph{IEEE Transactions on Information Theory}, vol.~61, no.~6, pp.~3241--3250, June 2015.
+
+\bibitem{Clausen1989}
+M.~Clausen,
+``Fast generalized Fourier transforms,''
+\emph{Theoretical Computer Science}, vol.~67, no.~1, pp.~55--63, 1989.
+
+\bibitem{Dawson1984}
+J.~E.~Dawson, D.~B.~Skillicorn, and J.~Seberry,
+``The directed packing numbers $DD(t,v,v)$, $t\ge 4$,''
+\emph{Combinatorica}, vol.~4, no.~2--3, pp.~121--130, 1984.
+
+\bibitem{Devlin2025}
+P.~Devlin and L.~Douhovnikoff,
+``Diametric problem for permutations with the Ulam metric (optimal anticodes),''
+\emph{Journal of Combinatorial Theory, Series A}, vol.~212, art.~106002, May 2025 (arXiv:2403.02276).
+
+\bibitem{Diaconis1990}
+P.~Diaconis and D.~Rockmore,
+``Efficient computation of the Fourier transform on finite groups,''
+\emph{Journal of the American Mathematical Society}, vol.~3, no.~2, pp.~297--332, 1990.
+
+\bibitem{Farnoud2013}
+F.~Farnoud (Hassanzadeh), V.~Skachek, and O.~Milenkovic,
+``Error-correction in flash memories via codes in the Ulam metric,''
+\emph{IEEE Transactions on Information Theory}, vol.~59, no.~5, pp.~3003--3020, May 2013.
+
+\bibitem{Fathi2026}
+K.~Fathi,
+``Comparison packets and deletion-radius lifting for diameter-two Ulam anticodes: A computer-assisted proof of the full $k=2$ conjecture for $n\ge 5$,''
+\emph{Zenodo preprint}, DOI: 10.5281/zenodo.22152825, Aug.~2026.
+
+\bibitem{Gentle2025}
+A.~E.~Gentle, D.~Horsley, and I.~M.~Wanless,
+``Excess coverage arrays and Levenshtein's conjecture,''
+\emph{Designs, Codes and Cryptography}, vol.~93, pp.~5257--5269, 2025 (arXiv:2411.17145).
+
+\bibitem{Goldenberg2025}
+E.~Goldenberg, M.~Habib, and Karthik~C.~S.,
+``Explicit good codes approaching distance $1$ in Ulam metric,''
+\emph{IEEE Transactions on Information Theory}, vol.~71, no.~7, pp.~5082--5088, July 2025.
+
+\bibitem{Gologlu2015}
+F.~G\"olo\u{g}lu, J.~Lember, A.-E.~Riet, and V.~Skachek,
+``New bounds for permutation codes in Ulam metric,''
+in \emph{Proc.\ 2015 IEEE International Symposium on Information Theory (ISIT)}, Hong Kong, June 2015, pp.~1726--1730 (arXiv:1504.05100).
+
+\bibitem{Julian2019}
+M.~R.~Julian~Jr.,
+``Postmodern coding theory,''
+Ph.D.\ dissertation, Department of Mathematics, University of Wisconsin--Madison, Aug.~2019.
+
+\bibitem{Kong2019}
+J.~Kong,
+``Ulam ball size analysis for permutation and multipermutation codes correcting translocation errors,''
+\emph{IEEE Transactions on Information Theory}, vol.~65, no.~12, pp.~7806--7828, Dec.~2019 (arXiv:1712.03639).
+
+\bibitem{Levenshtein1992}
+V.~I.~Levenshtein,
+``On perfect codes in deletion and insertion metric,''
+\emph{Discrete Mathematics and Applications}, vol.~2, no.~3, pp.~241--258, 1992.
+
+\bibitem{Lovasz1979}
+L.~Lov\'asz,
+``On the Shannon capacity of a graph,''
+\emph{IEEE Transactions on Information Theory}, vol.~25, no.~1, pp.~1--7, Jan.~1979.
+
+\bibitem{Mathon1999}
+R.~Mathon and Tran van Trung,
+``Directed $t$-packings and directed $t$-Steiner systems,''
+\emph{Designs, Codes and Cryptography}, vol.~18, no.~1--3, pp.~187--198, 1999.
+
+\bibitem{Parvaresh2025}
+F.~Parvaresh, R.~Sobhani, A.~Abdollahi, J.~Bagherian, F.~Jafari, and M.~Khatami,
+``Improved bounds on the size of permutation codes under Kendall $\tau$-metric,''
+\emph{IEEE Transactions on Information Theory}, vol.~71, no.~6, pp.~4156--4166, June 2025.
+
+\bibitem{Rump2006}
+S.~M.~Rump,
+``Verification of positive definiteness,''
+\emph{BIT Numerical Mathematics}, vol.~46, no.~2, pp.~433--452, 2006.
+
+\bibitem{Sagan2001}
+B.~E.~Sagan,
+\emph{The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions},
+2nd ed., Graduate Texts in Mathematics, vol.~203, New York: Springer, 2001.
+
+\bibitem{Schrijver1979}
+A.~Schrijver,
+``A comparison of the Delsarte and Lov\'asz bounds,''
+\emph{IEEE Transactions on Information Theory}, vol.~25, no.~4, pp.~425--429, July 1979.
+
+\bibitem{Schrijver2005}
+A.~Schrijver,
+``New code upper bounds from the Terwilliger algebra and semidefinite programming,''
+\emph{IEEE Transactions on Information Theory}, vol.~51, no.~8, pp.~2859--2866, Aug.~2005.
+
+\bibitem{Wang2025}
+S.~Wang, T.~Nguyen, Y.~M.~Chee, and V.~K.~Vu,
+``Permutation and multi-permutation codes correcting multiple deletions,''
+\emph{IEEE Transactions on Information Theory}, vol.~71, no.~9, pp.~6759--6770, 2025.
+
+\bibitem{Yuster2020}
+R.~Yuster,
+``Perfect sequence covering arrays,''
+\emph{Designs, Codes and Cryptography}, vol.~88, no.~3, pp.~585--593, 2020.
+
+\end{thebibliography}
+
+\end{document}

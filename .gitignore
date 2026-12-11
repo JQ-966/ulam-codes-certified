@@ -1,0 +1,18 @@
+# Compiled binaries & build artifacts
+verify/verify_s8_and_large_code
+src/*
+!src/*.cpp
+*.o
+*.out
+*.exe
+*.dSYM/
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
